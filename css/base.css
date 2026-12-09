@@ -440,3 +440,33 @@ si falta una, el modo oscuro hereda el valor claro. ===== */
         padding: 0.875rem 2rem;
     }
 }
+
+/* ===== Texto de ayuda breve de cada pagina (.ayuda-pagina) ===== */
+/* Recuadro bajo el titulo que dice que se esta haciendo y que debe hacer el usuario. Los textos salen de
+   i18n (help_*). CONFIGURABLE: margen, relleno y tamano de letra. Es compartido: un cambio aqui afecta
+   a todas las paginas que lo usan (index, descripcion, necesidades, ideas, evaluacion, diagrama,
+   morfologia, gc1, evalConceptos y prevenir). */
+.ayuda-pagina {
+    margin: 0 0 2rem;
+    padding: 0.85rem 1.1rem;
+    background: rgba(30, 58, 95, 0.05);
+    border-left: 4px solid var(--primary-light);
+    border-radius: 8px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.ayuda-pagina strong {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+[data-theme="dark"] .ayuda-pagina {
+    background: rgba(84, 133, 187, 0.1);
+}
+
+[data-theme="dark"] .ayuda-pagina strong {
+    color: var(--primary-light);
+}
