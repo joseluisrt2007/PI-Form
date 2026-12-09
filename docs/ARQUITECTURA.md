@@ -14,7 +14,7 @@ css/
   pages/<pagina>.css           solo lo específico de cada página
   components/asistente.css     panel del asistente IA (necesidades, ideas, evaluacion)
 i18n/
-  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 144 claves cada uno
+  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 158 claves cada uno
   pdf.js                       textos del informe PDF (PFM.pdfStrings)
   resultados.js                textos propios de la página resultados (PFM.resultadosStrings)
 js/
@@ -72,6 +72,8 @@ preferencias: `theme` (`light`/`dark`) y `preferredLanguage` (`es`/`en`).
 | `conceptoN` | ideas | ideas |
 | `eval_<tipo>_<idx>_crit<n>`, `eval_resultado_<tipo>_<idx>` | calificaciones y resultado de cada idea | evaluacion |
 | `personaN`, `salidaN`, `tareaN` | diagrama de entradas/salidas y funciones | diagrama |
+| `diagramaEntradas`, `diagramaFunciones`, `diagramaSalidas` | aspectos por escrito (máx. 300 caracteres) que se llenan ANTES de la tabla; mientras falte alguno la tabla está bloqueada; salen en el PDF | diagrama |
+| `sin_entrada_<n>`, `sin_salida_<n>`, `sin_dependencia_<n>` | `true` si en la fila n no aplica la entrada, la salida o la dependencia de la función anterior (no borran el texto escrito; el PDF y el diagrama las muestran como "Sin ...") | diagrama |
 | `elementosAEvaluar` | ideas/funciones elegidas para explorar (`[{idx,nombre,tipo}]`) | seleccionEvaluar |
 | `pos_<tipo>_<idx>_<fila>` | opciones de morfología | morfologia |
 | `fila_grupo_<tipo>_<idx>_colK` | NÚMERO de fila (1..3) elegida por concepto formado; leer con `PFM.elementos.getOpcionElegida` (formato antiguo `pastel_grupo_*` = texto, se migra solo) | gc1 |

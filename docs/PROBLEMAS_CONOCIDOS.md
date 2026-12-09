@@ -33,6 +33,13 @@ Estos errores venían del proyecto original y ya están resueltos. Se probaron c
 | 24 | PDF: el plan de acción leía solo 30 filas del diagrama, que admite 50 | `sections/plan-accion.js` recorre hasta `MAX_FILAS_DIAGRAMA` (50) |
 | 25 | `api/assistant.js` respondía con `Access-Control-Allow-Origin: *`: cualquier sitio podía gastar la cuota de Gemini desde un navegador | CORS solo para los orígenes de `ALLOWED_ORIGINS` (constante o variable de entorno); sin ella, solo mismo origen |
 | 26 | `gc1.js` tenía un aviso fijo en español; `ARQUITECTURA.md` y un comentario de `evalConceptos.js` tenían datos desactualizados | `gc1.js` usa `t('no_concepts_defined')`; documentación y comentario corregidos |
+| 27 | Diagrama: al borrar una fila intermedia, las filas de abajo perdían sus datos (`eliminarFila` movía los datos antes de que `reconstruirTabla` los leyera por el id viejo) y también se perdía el estado de las flechas ocultas | `eliminarFila` ya no mueve datos; `reconstruirTabla` reubica textos, celdas ocultas, flechas y opciones por fila. Se añadió una prueba (borrar fila 2 de 3) |
+
+## Funcionalidad añadida: aspectos por escrito y opciones por fila en el diagrama
+
+- `diagrama.html` pide primero, por escrito, las **Entradas**, las **Funciones** y las **Salidas** del proceso (`diagramaEntradas/Funciones/Salidas`, máx. 300 caracteres). Hasta que los tres tengan texto, la tabla queda bloqueada (no se bloquea el botón Continuar: solo se avisa). Salen al inicio de la sección *Plan de acción* del PDF.
+- Cada fila tiene tres casillas: **Sin entrada**, **Sin salida** y **No depende de la función anterior** (`sin_entrada_<n>`, `sin_salida_<n>`, `sin_dependencia_<n>`). Marcarlas quita esa parte del diagrama (celda y flecha) sin borrar el texto escrito, y el PDF imprime "Sin entrada" / "Sin salida" y una línea "Sin dependencia de la función anterior". La casilla de dependencia está deshabilitada en la fila 1.
+- El asistente IA de la página (`DIAGRAMA_V1`) también acepta las líneas `entradas`, `funciones`, `salidas` y un quinto campo de opciones en cada `fila`.
 
 ## Pendientes (decisión de diseño o de bajo impacto; no se tocaron)
 
