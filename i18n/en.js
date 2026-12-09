@@ -130,6 +130,21 @@
         // Avisos de celda/flecha oculta en diagrama.html
         'click_to_show': 'Click to show',
         'click_to_show_arrow': 'Click to show arrow',
+        // Written aspects (inputs, functions, outputs) filled BEFORE the diagram, and per-row options
+        'diagram_aspects_title': 'Before you start: describe the process in writing',
+        'diagram_aspects_help': 'Write in your own words what the inputs, the functions and the outputs of the process are. The diagram is enabled once all three fields are filled in.',
+        'diagram_inputs_label': 'Inputs',
+        'diagram_inputs_placeholder': 'E.g.: customer order, raw material, service request…',
+        'diagram_functions_label': 'Functions',
+        'diagram_functions_placeholder': 'E.g.: review the order, prepare the product, charge…',
+        'diagram_outputs_label': 'Outputs',
+        'diagram_outputs_placeholder': 'E.g.: delivered product, issued invoice, customer served…',
+        'diagram_aspects_locked': 'Fill in the inputs, the functions and the outputs to enable the diagram.',
+        'no_input_option': 'No input',
+        'no_output_option': 'No output',
+        'no_dependency_option': 'Does not depend on the previous function',
+        'no_dependency_first': 'The first function does not depend on another.',
+        'no_dependency_cell': 'No dependency on the previous function',
         // Botón de agregar tabla en prevenir.html
         'add_prevention': '+ Add Prevention',
         // Avisos cuando no hay elementos (morfologia, evalConceptos, evaluacion)
@@ -180,7 +195,7 @@
         'assistant_greeting_evaluacion': 'Hi! Let\'s evaluate your ideas against your criteria. Would you rather go idea by idea, or give me your general opinion first?',
         'assistant_greeting_descripcion': 'Hi! Tell me about your business (typing, using the microphone or attaching an audio) and I will take only the name, the description and the modules you want to use for this page.',
         'assistant_greeting_seleccionEvaluar': 'Hi! Tell me which ideas or tasks you want to evaluate (typing, by voice or with an audio) and I will tick them for you.',
-        'assistant_greeting_diagrama': 'Hi! Tell me how your process works step by step (typing, by voice or with an audio): who does it, which task and what it delivers. I will build the diagram from just that.',
+        'assistant_greeting_diagrama': 'Hi! Tell me how your process works (typing, by voice or with an audio): its inputs, functions and outputs in general, and then step by step what comes in, which function is done and what comes out. I will build the diagram from just that.',
         'assistant_greeting_morfologia': 'Hi! Tell me the different ways each item could be solved or done (typing, by voice or with an audio) and I will fill in the possibilities.',
         'assistant_greeting_gc1': 'Hi! Tell me how you want to combine the options to form each concept (typing, by voice or with an audio) and I will tick the boxes.',
         'assistant_greeting_evalConceptos': 'Hi! Give me your opinion on each formed concept against your criteria (typing, by voice or with an audio) and I will assign the 0 to 10 ratings.',

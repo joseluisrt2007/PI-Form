@@ -89,6 +89,12 @@
         'action_date': '• Fecha de realización:',
         // --- PLAN DE ACCION Y CIERRE (secciones plan-accion y cierre) ---
         'action_plan': 'PLAN DE ACCIÓN',
+        'diagram_inputs': 'Entradas',
+        'diagram_functions': 'Funciones',
+        'diagram_outputs': 'Salidas',
+        'no_input': 'Sin entrada',
+        'no_output': 'Sin salida',
+        'no_dependency': 'Sin dependencia de la función anterior',
         'document_generated': 'Documento generado el',
         },
         en: {
@@ -146,6 +152,12 @@
         'action_date': '• Date of execution:',
         // --- PLAN DE ACCION Y CIERRE (secciones plan-accion y cierre) ---
         'action_plan': 'ACTION PLAN',
+        'diagram_inputs': 'Inputs',
+        'diagram_functions': 'Functions',
+        'diagram_outputs': 'Outputs',
+        'no_input': 'No input',
+        'no_output': 'No output',
+        'no_dependency': 'No dependency on the previous function',
         'document_generated': 'Document generated on',
         }
     };

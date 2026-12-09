@@ -155,6 +155,21 @@
         // Avisos de celda/flecha oculta en diagrama.html
         'click_to_show': 'Click para mostrar',
         'click_to_show_arrow': 'Click para mostrar flecha',
+        // Aspectos por escrito (entradas, funciones, salidas) que se llenan ANTES del diagrama, y opciones por fila
+        'diagram_aspects_title': 'Antes de empezar: describe por escrito el proceso',
+        'diagram_aspects_help': 'Escribe con tus palabras cuáles son las entradas, las funciones y las salidas del proceso. Cuando los tres campos estén completos se habilita el diagrama.',
+        'diagram_inputs_label': 'Entradas',
+        'diagram_inputs_placeholder': 'Ej.: pedido del cliente, materia prima, solicitud de servicio…',
+        'diagram_functions_label': 'Funciones',
+        'diagram_functions_placeholder': 'Ej.: revisar el pedido, preparar el producto, cobrar…',
+        'diagram_outputs_label': 'Salidas',
+        'diagram_outputs_placeholder': 'Ej.: producto entregado, factura emitida, cliente atendido…',
+        'diagram_aspects_locked': 'Completa las entradas, las funciones y las salidas para habilitar el diagrama.',
+        'no_input_option': 'Sin entrada',
+        'no_output_option': 'Sin salida',
+        'no_dependency_option': 'No depende de la función anterior',
+        'no_dependency_first': 'La primera función no depende de otra.',
+        'no_dependency_cell': 'Sin dependencia con la función anterior',
         // Botón de agregar tabla en prevenir.html
         'add_prevention': '+ Agregar Prevención',
         // Avisos cuando no hay elementos (morfologia, evalConceptos, evaluacion)
@@ -206,7 +221,7 @@
         'assistant_greeting_evaluacion': '¡Hola! Vamos a evaluar tus ideas frente a tus criterios. ¿Prefieres que revisemos idea por idea, o me das primero tu opinión general?',
         'assistant_greeting_descripcion': '¡Hola! Cuéntame de tu negocio (por escrito, con el micrófono o adjuntando un audio) y yo tomo solo el nombre, la descripción y los módulos que quieras usar para esta página.',
         'assistant_greeting_seleccionEvaluar': '¡Hola! Dime qué ideas o tareas quieres evaluar (por escrito, por voz o con un audio) y yo las marco por ti.',
-        'assistant_greeting_diagrama': '¡Hola! Cuéntame cómo funciona tu proceso paso a paso (por escrito, por voz o con un audio): quién lo hace, qué tarea y qué entrega. Yo armo el diagrama con solo eso.',
+        'assistant_greeting_diagrama': '¡Hola! Cuéntame cómo funciona tu proceso (por escrito, por voz o con un audio): sus entradas, funciones y salidas en general, y luego paso a paso qué entra, qué función se hace y qué sale. Yo armo el diagrama con solo eso.',
         'assistant_greeting_morfologia': '¡Hola! Dime de qué formas distintas se podría resolver o hacer cada elemento (por escrito, por voz o con un audio) y yo lleno las posibilidades.',
         'assistant_greeting_gc1': '¡Hola! Dime cómo quieres combinar las opciones para formar cada concepto (por escrito, por voz o con un audio) y yo marco las casillas.',
         'assistant_greeting_evalConceptos': '¡Hola! Dame tu opinión sobre cada concepto formado frente a tus criterios (por escrito, por voz o con un audio) y yo asigno las calificaciones de 0 a 10.',
