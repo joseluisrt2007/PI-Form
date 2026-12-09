@@ -1,7 +1,7 @@
 /**
  * Plan de acción: tabla Entrada / Función / Salida del diagrama (módulo diagrama: enabled si
  * modulos.diagrama === true). Contrato: { enabled(modulos), render(ctx) }.
- * Lee: data.persona1..30 (entrada), data.tarea1..30 (función), data.salida1..30 (salida), escritas
+ * Lee: data.persona1..50 (entrada), data.tarea1..50 (función), data.salida1..50 (salida), escritas
  * por diagrama.html. Textos (i18n/pdf.js): action_plan.
  * Es una tabla SIN líneas ni encabezados: solo texto en 4 columnas de x fijas.
  */
@@ -32,9 +32,12 @@
             const col3 = col2 + espacioCol;   // función
             const col4 = col3 + espacioCol;   // salida
 
-            // filaNum numera solo las filas impresas (las vacías no dejan hueco); 30 = máximo de filas del diagrama
+            // filaNum numera solo las filas impresas (las vacías no dejan hueco).
+            // CONFIGURABLE: MAX_FILAS_DIAGRAMA debe coincidir con MAX_FILAS de js/pages/diagrama.js (50);
+            // con un tope menor se perderían las filas del final del diagrama.
+            const MAX_FILAS_DIAGRAMA = 50;
             let filaNum = 1;
-            for (let i = 1; i <= 30; i++) {
+            for (let i = 1; i <= MAX_FILAS_DIAGRAMA; i++) {
                 const persona = data[`persona${i}`] || '';
                 const tarea = data[`tarea${i}`] || '';
                 const salida = data[`salida${i}`] || '';
