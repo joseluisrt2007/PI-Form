@@ -113,6 +113,13 @@
         <div class="tabla-tareas" id="tablaTareas">
             <!-- data-i18n="tasks_responsibles": clave en es.js y en.js (nombre heredado; no es de responsables). -->
             <h2 data-i18n="tasks_responsibles">Enlace de entradas y salidas a través de funciones</h2>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_diagrama_what / help_diagrama_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_diagrama_what">Estás dibujando cómo fluye tu proceso: cada fila es una función, con lo que entra y lo que sale de ella.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_diagrama_do">Llena Entrada, Función y Salida en cada fila y usa "Agregar fila" para añadir pasos. Si algo no aplica, marca las casillas bajo la fila (Sin entrada, Sin salida, No depende de la función anterior). Haz clic en una celda o en una flecha para ocultarla al presentar el diagrama; otro clic la vuelve a mostrar.</span>
+        </p>
             
             <div class="table-responsive">
                 <!--

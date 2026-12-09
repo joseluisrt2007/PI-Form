@@ -83,6 +83,13 @@
     <div class="container">
         <!-- data-i18n="risk_prevention": en es.js vale "Prevenir" (en: "Risk Prevention"). -->
         <h1 data-i18n="risk_prevention">Prevenir</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_prevenir_what / help_prevenir_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_prevenir_what">Estás anticipando lo que podría fallar en tu mejor concepto para prevenirlo antes de que ocurra.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_prevenir_do">A continuación se muestra el mejor concepto (si ya evaluaste conceptos). En cada tabla describe una falla posible y su efecto, califica su severidad y su ocurrencia de 1 a 10 (el riesgo = severidad × ocurrencia se calcula solo) y anota las acciones, el responsable y la fecha. Usa "+ Agregar Prevención" para registrar más fallas.</span>
+        </p>
 
         <!--
             id="mejorConceptoContainer": js/pages/prevenir.js reescribe entero este recuadro con el mejor concepto (mayor resultado de evalConceptos).

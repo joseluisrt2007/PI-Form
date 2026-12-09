@@ -87,6 +87,13 @@
             data-i18n="evaluation_concepts_formed": en es.js vale "Evaluación de Conceptos Formados" (igual que el HTML).
         -->
         <h1 data-i18n="evaluation_concepts_formed">Evaluación de Conceptos Formados</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_evalConceptos_what / help_evalConceptos_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_evalConceptos_what">Estás evaluando los conceptos que formaste para saber cuál es el mejor.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_evalConceptos_do">Cada concepto muestra las opciones que elegiste. Califica de 0 a 10 cada necesidad y pulsa Calcular en cada concepto; el de mayor resultado se considerará el mejor concepto.</span>
+        </p>
 
         <!--
             id="tablasContainer": js/pages/evalConceptos.js genera aquí TODO (lista de ideas y una tabla por concepto formado con input.calif, button.btn-calc y span#res<conc>); no hay filas estáticas. CONFIGURABLE: el rango de calificación 0-10 (paso 0.1) y los 3 conceptos están en el HTML generado por evalConceptos.js. CUIDADO: no renombrar el id.

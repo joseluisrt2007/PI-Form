@@ -87,6 +87,13 @@
             data-i18n="concept_evaluation": en es.js vale "Evaluación de ideas" (el HTML dice "Evaluación" como valor por defecto).
         -->
         <h1 data-i18n="concept_evaluation">Evaluación</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_evaluacion_what / help_evaluacion_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_evaluacion_what">Estás comparando cada idea contra tus necesidades para ver cuál las cumple mejor.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_evaluacion_do">Para cada idea, califica de 0 a 10 cada necesidad (10 = la cumple totalmente) y pulsa Calcular. El resultado es la suma de cada calificación × la prioridad de su necesidad (máximo 100 si tus prioridades suman 10). Con los botones de Cargar y Guardar puedes guardar tu evaluación en un archivo de texto o recuperarla.</span>
+        </p>
 
         <!-- Cargar / Guardar Evaluación en archivo .txt -->
         <!-- BARRA DE ARCHIVO .txt (cargar/guardar la evaluación, formato EVALUACION_IDEAS_V1). -->

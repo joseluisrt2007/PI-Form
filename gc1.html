@@ -87,6 +87,13 @@
             data-i18n="concept_formation": en es.js vale "Formación de Conceptos" (igual que el valor por defecto del HTML).
         -->
         <h1 data-i18n="concept_formation">Formación de Conceptos</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_gc1_what / help_gc1_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_gc1_what">Estás combinando las posibilidades para formar conceptos completos.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_gc1_do">Cada columna (Concepto 1, 2 y 3) es un concepto formado. En cada columna marca UNA posibilidad por elemento; si marcas otra de la misma columna, se desmarca la anterior. Puedes formar hasta 3 conceptos distintos.</span>
+        </p>
 
         <!--
             id="tablasContainer": js/pages/gc1.js genera aquí una tabla por elemento activo con casillas .chk (data-elem, data-col, data-pos-key) y encabezados con data-i18n-col; no hay filas estáticas. CONFIGURABLE: filas (posibilidades) y columnas (3 conceptos formados) se definen en gc1.js y deben coincidir con morfologia.js, evalConceptos.js y el PDF. CUIDADO: no renombrar el id.

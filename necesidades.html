@@ -87,6 +87,13 @@
             data-i18n="criteria_weights": en es.js vale "Necesidades y prioridades"; el texto del HTML es solo el valor por defecto. La misma clave se repite en el h2 de la sección.
         -->
         <h1 data-i18n="criteria_weights">Criterios y pesos (la suma debe ser 10)</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_necesidades_what / help_necesidades_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_necesidades_what">Estás definiendo las necesidades de tu proyecto: lo que una buena solución debe lograr.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_necesidades_do">Escribe hasta 5 necesidades y asigna a cada una una prioridad según su importancia (más prioridad = más importante). Las prioridades deben sumar 10; si no, verás un aviso. Con los botones de Cargar y Guardar puedes guardar tus necesidades en un archivo de texto o recuperarlas.</span>
+        </p>
 
         <!-- Cargar / Guardar Necesidades en archivo .txt -->
         <!--

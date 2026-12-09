@@ -87,6 +87,13 @@
             data-i18n="explore_possibilities": en es.js vale "Exploración de Opciones" (el HTML dice "Exploración de Posibilidades" como valor por defecto).
         -->
         <h1 data-i18n="explore_possibilities">Exploración de Posibilidades</h1>
+        <!--
+            AYUDA BREVE: dice qué se está haciendo en esta página y qué debe hacer el usuario. Clase compartida .ayuda-pagina (css/base.css); los textos salen de i18n (help_what_label, help_do_label y help_morfologia_what / help_morfologia_do). El texto escrito aquí es solo el valor por defecto antes de traducir.
+        -->
+        <p class="ayuda-pagina">
+            <strong data-i18n="help_what_label">¿Qué estás haciendo?</strong> <span data-i18n="help_morfologia_what">Estás buscando distintas formas de resolver o realizar cada elemento (idea o función) de tu proyecto.</span><br>
+            <strong data-i18n="help_do_label">¿Qué debes hacer?</strong> <span data-i18n="help_morfologia_do">Para cada elemento escribe hasta 3 posibilidades (opciones) distintas, en frases cortas. En el siguiente paso combinarás una posibilidad de cada elemento para formar conceptos completos.</span>
+        </p>
 
         <!--
             id="tablasContainer": js/pages/morfologia.js genera aquí una tabla por elemento activo con inputs .posibilidad (no hay filas estáticas). CONFIGURABLE: el nº de posibilidades por elemento (3) está en morfologia.js y debe coincidir con gc1.js y el PDF. CUIDADO: no renombrar el id.
