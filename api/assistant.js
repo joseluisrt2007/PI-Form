@@ -14,7 +14,10 @@
 //                   en el panel de Vercel (Project Settings -> Environment Variables).
 //                   Nunca se escribe aquí, nunca se sube al repositorio. Si falta, la
 //                   función responde HTTP 500 con un mensaje explicativo.
-//   No hay otras variables: modelo, límite de tokens y origen CORS son constantes de abajo.
+//   ALLOWED_ORIGINS (OPCIONAL) orígenes externos autorizados a llamar a esta función desde el navegador,
+//                   separados por comas (p. ej. https://usuario.github.io). Sin ella solo se acepta el
+//                   mismo origen (la web y la función en el mismo despliegue de Vercel).
+//   Modelo y límite de tokens son constantes de abajo.
 //
 // CONTRATO CON EL FRONTEND (js/features/assistant.js) — NO CAMBIA respecto a la
 // versión anterior (el nombre antiguo del frontend era js/asistente.js):
@@ -37,7 +40,7 @@
 //   respuesta error:     { error: string } con HTTP 400 (página o historial inválidos),
 //                        405 (método distinto de POST/OPTIONS), 500 (sin API key o error
 //                        inesperado) o el mismo código que devolvió Gemini.
-//   OPTIONS: responde 204 (preflight CORS).
+//   OPTIONS: responde 204 (preflight CORS); las cabeceras CORS solo se envían a orígenes de ALLOWED_ORIGINS.
 //
 // PROMPT DEL SISTEMA: hay uno por página e idioma (SYSTEM_PROMPTS[lang][page]). Le indica al modelo que
 // converse (en español o inglés según `lang`) de forma breve y que, cuando termine de ayudar al usuario,
@@ -150,13 +153,17 @@ const MAX_ELEMENTOS_CONTEXTO = 10;
 // CONFIGURABLE: nº máximo de líneas de `context.lineas` (ver listaDeLineas) y de caracteres por línea (400).
 const MAX_LINEAS_CONTEXTO = 40;
 
-// Cambia esto por tu dominio (p. ej. 'https://tuusuario.github.io') si quieres
-// restringir quién puede llamar a esta función. '*' permite cualquier origen.
-// CONFIGURABLE: valor de Access-Control-Allow-Origin. Con '*' cualquier sitio puede usar
-// tu cuota de Gemini desde su navegador; en producción pon tu dominio exacto.
-// CUIDADO: el frontend llama a '/api/assistant' en el mismo origen, así que CORS solo importa
-// si se aloja la web en otro dominio distinto del de Vercel (p. ej. GitHub Pages).
-const ALLOWED_ORIGIN = '*';
+// CORS: por defecto NO se envía ninguna cabecera Access-Control-Allow-Origin, así que solo el propio
+// sitio (mismo origen: la web y /api/assistant desplegadas juntas en Vercel) puede usar la función desde
+// un navegador. Para alojar la web en otro dominio (p. ej. GitHub Pages) añade ese origen EXACTO
+// (esquema + dominio, sin barra final) a esta lista o a la variable de entorno ALLOWED_ORIGINS
+// (separados por comas). Ya no se usa '*': antes cualquier sitio podía gastar tu cuota de Gemini.
+// CUIDADO: CORS solo protege frente a otras páginas web en navegadores; no impide que alguien llame
+// a la URL con curl u otro programa. Para eso hace falta además un límite de uso (rate limit).
+// CONFIGURABLE: orígenes permitidos además del mismo origen.
+const ALLOWED_ORIGINS = [
+  // 'https://tuusuario.github.io'
+].concat((process.env.ALLOWED_ORIGINS || '').split(',').map(o => o.trim()).filter(Boolean));
 
 // Prompts del sistema, uno por página (clave = valor de data-page del frontend).
 // Los marcadores {contextoCriterios} y {contextoElementos} son texto literal que
@@ -745,9 +752,15 @@ function toGeminiContents(messages) {
  * @returns {Promise<void>}
  */
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  // CORS solo para los orígenes autorizados (ver ALLOWED_ORIGINS). Las peticiones del mismo origen no
+  // llevan cabecera Origin que importe y funcionan sin estas cabeceras.
+  const origen = req.headers && req.headers.origin;
+  if (origen && ALLOWED_ORIGINS.includes(origen)) {
+    res.setHeader('Access-Control-Allow-Origin', origen);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
 
   // Preflight CORS: el navegador lo envía antes del POST con JSON si el origen es distinto.
   if (req.method === 'OPTIONS') {
