@@ -5,7 +5,8 @@
  * (no carga asistente.css). Va DESPUES de base.css y redefine .container, h1, .btn-primary,
  * .btn-secondary, .theme-toggle y .language-selector select.
  *
- * Contenido: (1) variables locales y controles del header, (2) contenedor y tabla,
+ * Contenido: (0) aspectos por escrito, opciones por fila y celdas que no aplican (ver sus secciones),
+ * (1) variables locales y controles del header, (2) contenedor y tabla,
  * (3) inputs y botones de fila, (4) celdas ocultas y flechas verticales, (5) resaltado de
  * la columna Funcion, (6) responsive (768px), (7) tema oscuro.
  *
@@ -300,6 +301,148 @@ td input[type="text"].tarea-input {
     font-weight: 500;
 }
 
+/* ===== Aspectos por escrito (Entradas / Funciones / Salidas) ===== */
+/* Bloque previo a la tabla (diagrama.html #aspectosDiagrama). Mientras falte algun campo, JS
+   bloquea la tabla con .bloqueada y muestra #aspectosAviso. CONFIGURABLE: separacion (gap) y
+   alto minimo de los textarea. */
+.aspectos-diagrama {
+    margin-bottom: 3rem;
+    padding: 1.75rem;
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.aspectos-diagrama h2 {
+    text-align: center;
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.aspectos-ayuda {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.aspectos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.aspecto label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.aspecto textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    resize: vertical;
+    background: var(--surface);
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aspecto textarea:hover {
+    border-color: #cbd5e1;
+}
+
+.aspecto textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+/* Aviso mientras la tabla esta bloqueada. El atributo hidden lo oculta al completar los tres campos. */
+.aspectos-aviso {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #b45309;
+}
+
+.aspectos-aviso[hidden] {
+    display: none;
+}
+
+/* Tabla bloqueada (faltan aspectos por escrito): JS tambien pone el atributo inert. */
+.tabla-tareas.bloqueada {
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ===== Opciones por fila (Sin entrada / Sin salida / No depende de la anterior) ===== */
+/* tr.fila-opciones va justo debajo de cada fila principal (td colspan=7). */
+tr.fila-opciones td {
+    padding: 0.35rem 0.75rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+}
+
+.opciones-fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.opcion-fila {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.opcion-fila.deshabilitada {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.opcion-fila input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: inherit;
+    accent-color: var(--primary);
+}
+
+/* Celda que "no aplica" (se marco Sin entrada / Sin salida): texto tenue, sin edicion. */
+td.celda-no-aplica {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* Flecha vertical quitada con "No depende de la funcion anterior": sin flecha, con un aviso tenue. */
+.flecha-vertical-row.flecha-sin-dependencia {
+    height: 34px;
+}
+
+td.flecha-vertical-sin {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #94a3b8;
+}
+
 /* ===== Responsive ===== */
 /* 768px: punto de corte comun de la app. Header en columna, tabla y textos mas compactos,
    botones a ancho completo (max 280px) y flecha vertical casi pegada a la izquierda. */
@@ -346,6 +489,12 @@ td input[type="text"].tarea-input {
     
     .flecha-vertical-clickable {
         padding-left: 15px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .aspectos-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -459,4 +608,45 @@ td input[type="text"].tarea-input {
 [data-theme="dark"] td input[type="text"].tarea-input {
     background-color: rgba(84, 133, 187, 0.1);
     border-color: var(--primary-light);
+}
+
+/* Aspectos por escrito, opciones por fila y celdas que no aplican en oscuro. */
+[data-theme="dark"] .aspectos-diagrama h2 {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .aspectos-ayuda {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .aspecto textarea {
+    background: #212c3d;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+
+[data-theme="dark"] .aspecto textarea:hover {
+    border-color: #3d4a5e;
+}
+
+[data-theme="dark"] .aspecto textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(84, 133, 187, 0.18);
+}
+
+[data-theme="dark"] .aspectos-aviso {
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .opcion-fila {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] td.celda-no-aplica {
+    background-color: #212c3d;
+    color: #94a3b8;
+}
+
+[data-theme="dark"] td.flecha-vertical-sin {
+    color: #64748b;
 }
