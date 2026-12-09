@@ -295,3 +295,9 @@ footer {
         font-size: 1.05rem;
     }
 }
+
+/* Texto de bienvenida (.ayuda-pagina, definido en base.css): en el menu principal se acota y se centra. */
+main .ayuda-pagina {
+    max-width: 640px;
+    margin: 0 auto 2rem;
+}
