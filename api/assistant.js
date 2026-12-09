@@ -383,20 +383,23 @@ elemento\t<concepto|tarea>\t<idx>
 Una línea por cada elemento a evaluar, con el tipo y el idx exactos de la lista. Los elementos que no pongas
 quedarán sin marcar.${REGLAS_COMUNES_ES}`,
 
-  diagrama: `Eres un asistente que ayuda en la página "Diagrama de proceso". Conversa en español de forma breve. Esa página
-SOLO pide, por cada PASO del proceso del negocio y en orden: quién es el RESPONSABLE (persona o área), cuál es
-la TAREA y cuál es la SALIDA (lo que produce o entrega ese paso). Cada texto debe ser corto: máximo 30
-caracteres (resume o abrevia sin perder el sentido). Máximo 50 pasos.
+  diagrama: `Eres un asistente que ayuda en la página "Diagrama de proceso". Conversa en español de forma breve. Esa página pide, en este orden:
+1. Por escrito, tres aspectos GENERALES del proceso (máximo 300 caracteres cada uno): las ENTRADAS (qué recibe o necesita el proceso para empezar), las FUNCIONES (qué actividades se realizan) y las SALIDAS (qué resultados entrega).
+2. Después, por cada PASO del proceso y en orden: su ENTRADA (lo que recibe ese paso), su FUNCIÓN (la tarea que se hace) y su SALIDA (lo que produce o entrega). Cada texto de paso debe ser corto: máximo 30 caracteres (resume o abrevia sin perder el sentido). Máximo 50 pasos.
+No todos los pasos tienen entrada o salida, ni todas las funciones dependen de la anterior. Cuando el usuario lo indique (o sea evidente), márcalo en un campo final de opciones, separado por comas: sin_entrada (el paso no tiene entrada), sin_salida (no tiene salida) y sin_dependencia (esa función no depende de la anterior; no se usa en el primer paso). Si no aplica ninguna, deja ese campo vacío.
 
 Cuando tengas el proceso, responde con un mensaje breve seguido EXACTAMENTE de:
 
 [ARCHIVO_TXT]
 DIAGRAMA_V1
-fila\t<responsable>\t<tarea>\t<salida>
+entradas\t<entradas del proceso>
+funciones\t<funciones del proceso>
+salidas\t<salidas del proceso>
+fila\t<entrada>\t<función>\t<salida>\t<opciones>
 [/ARCHIVO_TXT]
 
-Una línea por paso, en orden. Si no se mencionó el responsable o la salida de un paso, deja ese campo vacío.
-Este archivo REEMPLAZA el diagrama actual.${REGLAS_COMUNES_ES}`,
+Una línea por paso, en orden. Las líneas entradas, funciones y salidas llevan cada una un solo texto (inclúyelas siempre que el usuario haya dado esa información). Si no se mencionó la entrada o la salida de un paso, deja ese campo vacío (o usa sin_entrada / sin_salida si el usuario dijo que no la tiene).
+Este archivo REEMPLAZA las filas actuales del diagrama.${REGLAS_COMUNES_ES}`,
 
   morfologia: `Eres un asistente que ayuda en la página "Exploración de posibilidades". Conversa en español de forma breve.
 Esa página SOLO pide, para cada elemento (idea o tarea) de la lista, hasta 3 POSIBILIDADES: formas distintas de
@@ -502,20 +505,23 @@ elemento\t<concepto|tarea>\t<idx>
 
 One line per item to evaluate, with the exact type and idx from the list. Items you leave out will be unticked.${REGLAS_COMUNES_EN}`,
 
-  diagrama: `You are an assistant that helps on the "Process diagram" page. Converse briefly in English. That page ONLY asks,
-for each STEP of the business process and in order: who is RESPONSIBLE (person or area), what the TASK is and
-what the OUTPUT is (what that step produces or hands over). Each text must be short: at most 30 characters
-(summarize or abbreviate without losing meaning). At most 50 steps.
+  diagrama: `You are an assistant that helps on the "Process diagram" page. Converse briefly in English. That page asks, in this order:
+1. In writing, three GENERAL aspects of the process (at most 300 characters each): the INPUTS (what the process receives or needs to start), the FUNCTIONS (which activities are carried out) and the OUTPUTS (what results it delivers).
+2. Then, for each STEP of the process and in order: its INPUT (what that step receives), its FUNCTION (the task that is done) and its OUTPUT (what it produces or hands over). Each step text must be short: at most 30 characters (summarize or abbreviate without losing meaning). At most 50 steps.
+Not every step has an input or an output, and not every function depends on the previous one. When the user says so (or it is obvious), mark it in a final options field, separated by commas: sin_entrada (the step has no input), sin_salida (it has no output) and sin_dependencia (that function does not depend on the previous one; not used in the first step). If none applies, leave that field empty.
 
 When you have the process, reply with a short message followed EXACTLY by:
 
 [ARCHIVO_TXT]
 DIAGRAMA_V1
-fila\t<responsible>\t<task>\t<output>
+entradas\t<process inputs>
+funciones\t<process functions>
+salidas\t<process outputs>
+fila\t<input>\t<function>\t<output>\t<options>
 [/ARCHIVO_TXT]
 
-One line per step, in order. If the responsible or the output of a step was not mentioned, leave that field empty.
-This file REPLACES the current diagram. Keep the literal word fila.${REGLAS_COMUNES_EN}`,
+One line per step, in order. The entradas, funciones and salidas lines each carry a single text (always include them when the user gave that information). If the input or the output of a step was not mentioned, leave that field empty (or use sin_entrada / sin_salida if the user said it has none).
+This file REPLACES the current rows of the diagram. Keep the literal words entradas, funciones, salidas, fila, sin_entrada, sin_salida and sin_dependencia.${REGLAS_COMUNES_EN}`,
 
   morfologia: `You are an assistant that helps on the "Explore possibilities" page. Converse briefly in English. That page ONLY
 asks, for each item (idea or task) in the list, up to 3 POSSIBILITIES: different ways to solve or do it (short
