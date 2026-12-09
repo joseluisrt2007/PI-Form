@@ -14,7 +14,7 @@ css/
   pages/<pagina>.css           solo lo específico de cada página
   components/asistente.css     panel del asistente IA (necesidades, ideas, evaluacion)
 i18n/
-  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 141 claves cada uno
+  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 144 claves cada uno
   pdf.js                       textos del informe PDF (PFM.pdfStrings)
   resultados.js                textos propios de la página resultados (PFM.resultadosStrings)
 js/
@@ -70,12 +70,12 @@ preferencias: `theme` (`light`/`dark`) y `preferredLanguage` (`es`/`en`).
 | `projectName`, `projectDescription`, `modulosSeleccionados` | datos generales y módulos elegidos | descripcion |
 | `criterioN`, `pesoN`, `numCriterios` | criterios y pesos | necesidades |
 | `conceptoN` | ideas | ideas |
-| `eval_resultado_*`, `resultado…` | puntuaciones de evaluación de ideas/funciones | evaluacion |
+| `eval_<tipo>_<idx>_crit<n>`, `eval_resultado_<tipo>_<idx>` | calificaciones y resultado de cada idea | evaluacion |
 | `personaN`, `salidaN`, `tareaN` | diagrama de entradas/salidas y funciones | diagrama |
 | `elementosAEvaluar` | ideas/funciones elegidas para explorar (`[{idx,nombre,tipo}]`) | seleccionEvaluar |
 | `pos_<tipo>_<idx>_<fila>` | opciones de morfología | morfologia |
 | `fila_grupo_<tipo>_<idx>_colK` | NÚMERO de fila (1..3) elegida por concepto formado; leer con `PFM.elementos.getOpcionElegida` (formato antiguo `pastel_grupo_*` = texto, se migra solo) | gc1 |
-| `eval_concepto_<n>_critK`, `caN`, `calculadoFormadoN` | evaluación de conceptos formados | evalConceptos |
+| `ca1..ca15` (concepto n, criterio k → `ca{(n-1)*5+k}`), `resultado4..6` (conceptos formados 1..3), `calculadoFormado1..3` | evaluación de conceptos formados | evalConceptos |
 | `sevN`, `ocuN`, `riesgoN`, `fallaPotencialN`, `efectoN`, `accionTomN`, `accionRealN`, `responsableN`, `fechaN`, `fechaCellN`, `numeroPrevenciones`, `numeroTareas` | prevención de riesgos | prevenir |
 
 ## Cómo se hace…
@@ -94,13 +94,13 @@ antes de `report.js` y añade `'<nombre>'` a `ORDEN` en `js/pdf/report.js`.
 (Nota: `base.css` se carga primero; las páginas pueden sobrescribirlo. Desde esta versión incluye también los componentes compartidos de la cabecera y los botones: `.language-selector`, `.theme-toggle`, `.btn-primary`, `.btn-secondary`, `.btn-file-action`, `.btn-calc`, con sus variantes oscuras y responsive. CUIDADO: cambiar un valor ahí afecta a todas las páginas que no lo sobrescriban.)
 
 **Asistente IA:** ver `ASISTENTE_IA_SETUP.md`. Solo funciona desplegado en Vercel; el resto de la
+app funciona sin servidor.
 
 **Dictado por voz (asistente):** el botón 🎤 de `js/features/assistant.js` usa el reconocimiento de voz del navegador (Web Speech API). Solo Chrome/Edge (no Firefox) y con la página en HTTPS (Vercel) o `localhost`; el texto dictado se escribe en el cuadro para revisarlo y enviarlo. El idioma de reconocimiento sale de `VOZ_LOCALES` (es-MX / en-US). Textos en `i18n/es.js` y `en.js` (claves `assistant_mic*`, `assistant_voice_*`); estilo en `css/components/asistente.css` (`.asistente-mic`). `api/assistant.js` añade a cada prompt una nota (`TEXTOS[lang].notaVoz`) para tolerar dictado sin puntuación.
 
 **Audio adjunto (asistente):** el botón 📎 de `js/features/assistant.js` adjunta una grabación (mp3, wav, aac/m4a, ogg/opus, flac, aiff; máximo 3 MB, `MAX_AUDIO_BYTES`). Se envía en base64 como `audio: { mimeType, data }` en la petición; `api/assistant.js` lo valida (`TIPOS_AUDIO`, `MAX_AUDIO_BASE64`, HTTP 400 si no cuadra) y lo añade como `inline_data` al último mensaje del usuario para que Gemini lo escuche. El historial guarda solo el texto y el nombre del archivo; el audio viaja una sola vez. El audio se envía a Google (Gemini) y el chat lo avisa. Límite práctico por el tope de ~4.5 MB que Vercel pone al cuerpo de la petición. Textos: claves `assistant_attach` y `assistant_audio_*` en `i18n/es.js` y `en.js`.
 
 **Asistente en todas las páginas de captura:** el widget (`js/features/assistant.js`, `data-page="<página>"`) está en necesidades, ideas, evaluacion, descripcion, seleccionEvaluar, diagrama, morfologia, gc1, evalConceptos y prevenir. La idea: la persona puede contar todo su negocio (texto, micrófono o audio) en cualquier página, y el prompt de esa página (`api/assistant.js`, `PROMPTS_PAGINAS_ES/EN`) le ordena al modelo extraer SOLO lo que la página pide e ignorar el resto. El modelo responde con un bloque `[ARCHIVO_TXT]` con cabecera propia (`DESCRIPCION_V1`, `SELECCION_EVALUAR_V1`, `DIAGRAMA_V1`, `MORFOLOGIA_V1`, `GC1_V1`, `EVAL_CONCEPTOS_V1`, `PREVENIR_V1`) que el `aplicarContenidoTXT` de `js/pages/<página>.js` valida (solo claves y rangos que existen en la página), vuelca al formulario, vuelve a dibujar y guarda; se registra como `PFM.page.importText`. Los datos reales que el modelo necesita (ideas, opciones, criterios, mejor concepto, fecha de hoy) viajan en `context.lineas` (`CONTEXTOS_POR_LINEAS` en el widget; el servidor los pone donde el prompt tiene `{contextoGeneral}`, con tope `MAX_LINEAS_CONTEXTO`). Comportamiento de cada importador: descripcion y seleccionEvaluar cambian solo lo que viene; diagrama REEMPLAZA todas las filas; morfologia, gc1 y evalConceptos escriben solo las celdas indicadas; prevenir sobrescribe la tabla n con los campos con valor (y crea las que falten). Para añadir una página: prompt es/en, entrada en `CONTEXTOS_POR_LINEAS` si necesita datos, `assistant_greeting_<página>` en es.js/en.js, `PFM.page.importText` en la página, y en el HTML `css/components/asistente.css`, `js/core/file-io.js` y `<script src="js/features/assistant.js" data-page="...">` después del script de la página.
-app funciona sin servidor.
 
 ## Convención de comentarios (cómo leer el código)
 

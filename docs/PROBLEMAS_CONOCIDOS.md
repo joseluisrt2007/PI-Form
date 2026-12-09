@@ -28,10 +28,15 @@ Estos errores venían del proyecto original y ya están resueltos. Se probaron c
 | 19 | gc1 guardaba el *texto* de la opción elegida (editar la posibilidad desmarcaba la casilla; textos iguales marcaban dos) | Ahora guarda el número de fila en `fila_grupo_<tipo>_<idx>_colK`. `PFM.elementos.migrarSelecciones` convierte los datos antiguos (`pastel_grupo_*`) al abrir gc1, y `getOpcionElegida` también lee el formato antiguo, así que los archivos de proyecto viejos siguen funcionando |
 | 20 | Estilos en línea del JS (diagrama y prevenir) tapaban el hover/foco del CSS | Movidos a CSS (`td input[type="text"]`, `.tarea-input`, `.celda-numero`, `.calc-wrap`, `.riesgo-wrap`, `.riesgo-label`, `.riesgo`). Cambios visibles menores en diagrama: hover y foco ahora funcionan, el fondo de los inputs en oscuro es el diseñado (#212c3d) y en móvil rige el padding responsive |
 | 21 | Asistente IA solo en español | El widget usa claves `assistant_*` de `i18n/es.js`/`en.js`; el frontend manda `lang` y `api/assistant.js` tiene prompts y errores en `es` y `en` (`SYSTEM_PROMPTS[lang]`, `TEXTOS[lang]`) |
+| 22 | PDF con "Definición de ideas" sin "Exploración de conceptos": las secciones *Ideas* y *Evaluación inicial* salían con título pero vacías (leían `elementosAEvaluar`, que solo escribe `seleccionEvaluar`) | `sections/ideas.js` y `sections/evaluacion-ideas.js` usan `PFM.elementos.getIdeas` cuando no hay selección guardada |
+| 23 | PDF: la sección *Evaluación de funciones del diagrama* salía con título y cuerpo vacío (nadie escribe `eval_tarea_*`: `evaluacion.html` solo califica ideas) | `sections/evaluacion-funciones.js` omite la sección (y su numeración) si ninguna función tiene calificaciones |
+| 24 | PDF: el plan de acción leía solo 30 filas del diagrama, que admite 50 | `sections/plan-accion.js` recorre hasta `MAX_FILAS_DIAGRAMA` (50) |
+| 25 | `api/assistant.js` respondía con `Access-Control-Allow-Origin: *`: cualquier sitio podía gastar la cuota de Gemini desde un navegador | CORS solo para los orígenes de `ALLOWED_ORIGINS` (constante o variable de entorno); sin ella, solo mismo origen |
+| 26 | `gc1.js` tenía un aviso fijo en español; `ARQUITECTURA.md` y un comentario de `evalConceptos.js` tenían datos desactualizados | `gc1.js` usa `t('no_concepts_defined')`; documentación y comentario corregidos |
 
 ## Pendientes (decisión de diseño o de bajo impacto; no se tocaron)
 
-- **Asistente IA:** solo funciona desplegado en Vercel (`/api/assistant`).
+- **Asistente IA:** solo funciona desplegado en Vercel (`/api/assistant`). CORS ya no es abierto, pero no hay límite de uso (rate limit): quien conozca la URL puede llamarla con herramientas fuera del navegador.
 - **Modelo con "thinking":** `MAX_OUTPUT_TOKENS` (1024) también cuenta los tokens de razonamiento en algunos modelos de Gemini; no se pudo verificar sin la API real. Si el asistente devuelve respuestas cortadas o vacías, súbelo. Decisión del responsable del proyecto: se deja en 1024.
 - **i18n:** `es.js` tiene valores repetidos con distinta clave (`concept_composition` / `options_forming_concept`; `prevention` / `potential_failure`); cada página los pide por su nombre. Inofensivo.
 - Clases sin regla CSS (son solo ganchos de JS, no hay nada que borrar): `.celda-clickable`, `.persona-input`, `.salida-input`, `.no-conceptos-message`.
