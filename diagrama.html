@@ -3,11 +3,11 @@
 <head>
     <!--
         PÁGINA: diagrama.html
-        PROPÓSITO: diagrama de funciones: filas Entrada -> Función -> Salida; las celdas y flechas se pueden ocultar con un clic para presentar el diagrama con partes en blanco.
+        PROPÓSITO: diagrama de funciones: filas Entrada -> Función -> Salida; las celdas y flechas se pueden ocultar con un clic para presentar el diagrama con partes en blanco. ANTES de llenar la tabla hay que describir por escrito las Entradas, las Funciones y las Salidas del proceso (bloque #aspectosDiagrama): mientras falte alguno, la tabla (#tablaTareas) queda bloqueada. Cada fila tiene además tres opciones (Sin entrada, Sin salida, No depende de la función anterior) para quitar esa parte del diagrama cuando no aplica.
         POSICIÓN EN EL FLUJO (js/core/flow.js, FLOW_STEPS): quinto paso de FLOW_STEPS; solo aparece con el módulo diagrama activo (checkbox mod-diagrama de descripcion.html), después de evaluacion.html (o necesidades.html si no hay ideas).
         CSS (en este orden): css/base.css primero (variables, cabecera, botones, tema oscuro) y después css/pages/diagrama.css con lo específico de la página; el segundo puede sobrescribir al primero, por eso no se invierten.
         SCRIPTS (al final del body, en orden de dependencia; ver el comentario antes de ellos): i18n/es.js, i18n/en.js, js/core/{i18n,storage,theme,flow,page}.js y js/pages/diagrama.js.
-        MÓDULOS DE LOS QUE DEPENDE: PFM.i18n, PFM.storage, PFM.theme, PFM.flow y PFM.page (js/core/). Escribe persona<n>, tarea<n>, salida<n>, numeroTareas, celda_oculta_<tipo>_<n> y flecha_vertical_oculta_<n>; las leen seleccionEvaluar.js (tarea<n>, numeroTareas) y js/pdf/sections/plan-accion.js.
+        MÓDULOS DE LOS QUE DEPENDE: PFM.i18n, PFM.storage, PFM.theme, PFM.flow y PFM.page (js/core/). Escribe persona<n>, tarea<n>, salida<n>, numeroTareas, celda_oculta_<tipo>_<n>, flecha_vertical_oculta_<n>, diagramaEntradas, diagramaFunciones, diagramaSalidas y sin_entrada_<n>, sin_salida_<n>, sin_dependencia_<n>; las leen seleccionEvaluar.js (tarea<n>, numeroTareas) y js/pdf/sections/plan-accion.js (todas).
         TEXTOS: los elementos con data-i18n o data-i18n-placeholder usan una clave de i18n/es.js e i18n/en.js; el texto escrito en este HTML es solo el valor por defecto antes de traducir y puede diferir del texto final.
     -->
     <meta charset="UTF-8">
@@ -86,8 +86,31 @@
         -->
         <h1 data-i18n="diagram">Diagrama de funciones</h1>
 
-        <!-- Bloque de la tabla del diagrama (estilos en css/pages/diagrama.css). -->
-        <div class="tabla-tareas">
+        <!--
+            ASPECTOS POR ESCRITO (paso previo): tres textareas (#aspectoEntradas, #aspectoFunciones, #aspectoSalidas) que diagrama.js carga y guarda en diagramaEntradas, diagramaFunciones y diagramaSalidas. Hasta que los tres tengan texto, diagrama.js bloquea #tablaTareas (clase .bloqueada + atributo inert) y muestra el aviso #aspectosAviso. Los textos salen de i18n (diagram_aspects_*, diagram_inputs_*, diagram_functions_*, diagram_outputs_*); el maxlength (300) lo fija diagrama.js. También salen en el PDF (js/pdf/sections/plan-accion.js).
+        -->
+        <div class="aspectos-diagrama" id="aspectosDiagrama">
+            <h2 data-i18n="diagram_aspects_title">Antes de empezar: describe por escrito el proceso</h2>
+            <p class="aspectos-ayuda" data-i18n="diagram_aspects_help">Escribe con tus palabras cuáles son las entradas, las funciones y las salidas del proceso. Cuando los tres campos estén completos se habilita el diagrama.</p>
+            <div class="aspectos-grid">
+                <div class="aspecto">
+                    <label for="aspectoEntradas" data-i18n="diagram_inputs_label">Entradas</label>
+                    <textarea id="aspectoEntradas" rows="4" data-i18n-placeholder="diagram_inputs_placeholder"></textarea>
+                </div>
+                <div class="aspecto">
+                    <label for="aspectoFunciones" data-i18n="diagram_functions_label">Funciones</label>
+                    <textarea id="aspectoFunciones" rows="4" data-i18n-placeholder="diagram_functions_placeholder"></textarea>
+                </div>
+                <div class="aspecto">
+                    <label for="aspectoSalidas" data-i18n="diagram_outputs_label">Salidas</label>
+                    <textarea id="aspectoSalidas" rows="4" data-i18n-placeholder="diagram_outputs_placeholder"></textarea>
+                </div>
+            </div>
+            <p class="aspectos-aviso" id="aspectosAviso" role="status" hidden></p>
+        </div>
+
+        <!-- Bloque de la tabla del diagrama (estilos en css/pages/diagrama.css). id="tablaTareas": diagrama.js lo bloquea mientras falten los aspectos por escrito. -->
+        <div class="tabla-tareas" id="tablaTareas">
             <!-- data-i18n="tasks_responsibles": clave en es.js y en.js (nombre heredado; no es de responsables). -->
             <h2 data-i18n="tasks_responsibles">Enlace de entradas y salidas a través de funciones</h2>
             
@@ -111,7 +134,7 @@
                         </tr>
                     </thead>
                     <!--
-                        id="tareasBody": js/pages/diagrama.js genera aquí las filas (tr.fila-principal) y las flechas verticales entre ellas; el HTML no trae filas. CUIDADO: no renombrar el id.
+                        id="tareasBody": js/pages/diagrama.js genera aquí las filas (tr.fila-principal), la fila de opciones de cada una (tr.fila-opciones) y las flechas verticales entre ellas; el HTML no trae filas. CUIDADO: no renombrar el id.
                     -->
                     <tbody id="tareasBody">
                         <!-- Filas generadas dinámicamente -->
