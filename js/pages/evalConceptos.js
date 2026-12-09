@@ -52,7 +52,8 @@
     const NUM_CONCEPTOS_FORMADOS = 3;
 
     // CUIDADO: ca{(conc-1)*NUM_CRITERIOS+crit} y resultado{conc+3} son formatos compartidos con
-    // el PDF y prevenir.js. El +3 existe porque resultado1..3 son de las ideas (evaluacion.js).
+    // el PDF y prevenir.js. El +3 es solo un desplazamiento de numeración: resultado4..6 = conceptos formados 1..3
+    // (las ideas de evaluacion.js se guardan aparte, como eval_resultado_<tipo>_<idx>).
     /** Clave de la calificación del criterio `crit` del concepto formado `conc`. */
     const claveCalif = (conc, crit) => `ca${(conc - 1) * NUM_CRITERIOS + crit}`;
     const claveResultado = conc => `resultado${conc + 3}`;

@@ -56,7 +56,7 @@
         if (elementos.length === 0) {
             const message = document.createElement('div');
             message.className = 'no-conceptos-message';
-            message.textContent = 'No hay conceptos definidos. Regresa a la página anterior para ingresar conceptos.';
+            message.textContent = t('no_concepts_defined');
             container.appendChild(message);
             return;
         }
