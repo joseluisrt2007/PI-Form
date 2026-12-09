@@ -67,9 +67,11 @@ Tienes dos caminos:
 - **Mantener GitHub Pages para el sitio y Vercel solo para el asistente:**
   es posible, pero requiere cambiar la URL del `fetch` en `js/features/assistant.js`
   de `/api/assistant` a la URL completa de tu función en Vercel
-  (por ejemplo `https://tu-proyecto.vercel.app/api/assistant`). El backend
-  ya incluye las cabeceras CORS necesarias para que esto funcione desde un
-  dominio distinto (GitHub Pages).
+  (por ejemplo `https://tu-proyecto.vercel.app/api/assistant`). Además, el
+  backend solo acepta llamadas desde otro dominio si lo autorizas: en Vercel
+  (Environment Variables) agrega `ALLOWED_ORIGINS` con el origen exacto de tu
+  web, por ejemplo `https://tuusuario.github.io` (varios, separados por comas;
+  sin barra final). Sin esa variable solo funciona el mismo origen.
 
 ## 5. Verificación rápida
 1. Abre tu sitio ya desplegado en Vercel.
