@@ -14,7 +14,7 @@ css/
   pages/<pagina>.css           solo lo específico de cada página
   components/asistente.css     panel del asistente IA (necesidades, ideas, evaluacion)
 i18n/
-  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 158 claves cada uno
+  es.js / en.js                textos de la interfaz (PFM.translations.es / .en) – 179 claves cada uno
   pdf.js                       textos del informe PDF (PFM.pdfStrings)
   resultados.js                textos propios de la página resultados (PFM.resultadosStrings)
 js/
@@ -88,6 +88,8 @@ preferencias: `theme` (`light`/`dark`) y `preferredLanguage` (`es`/`en`).
 **Agregar una sección al PDF:** crea `js/pdf/sections/<nombre>.js` con
 `PFM.pdf.sections.<nombre> = { enabled(modulos), render(ctx) }`, cárgalo en `resultados.html`
 antes de `report.js` y añade `'<nombre>'` a `ORDEN` en `js/pdf/report.js`.
+
+**Agregar un texto de ayuda a una página:** copia el bloque `<p class="ayuda-pagina">` de cualquier página (justo bajo el `<h1>`), con dos líneas: «¿Qué estás haciendo?» y «¿Qué debes hacer?». Los textos van en `i18n/es.js` y `i18n/en.js` como `help_<pagina>_what` y `help_<pagina>_do` (las etiquetas son `help_what_label` y `help_do_label`). Usa los mismos nombres que muestra la interfaz (Necesidad, Prioridad, Concepto N…). El estilo está en `css/base.css` (`.ayuda-pagina`).
 
 **Agregar/cambiar un texto:** añade la clave en `i18n/es.js` **y** `i18n/en.js`; en HTML usa
 `data-i18n="clave"`, en JS `PFM.i18n.t('clave')`. Para el PDF: `i18n/pdf.js`.

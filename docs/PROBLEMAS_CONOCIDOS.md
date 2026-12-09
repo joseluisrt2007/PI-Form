@@ -41,6 +41,11 @@ Estos errores venían del proyecto original y ya están resueltos. Se probaron c
 - Cada fila tiene tres casillas: **Sin entrada**, **Sin salida** y **No depende de la función anterior** (`sin_entrada_<n>`, `sin_salida_<n>`, `sin_dependencia_<n>`). Marcarlas quita esa parte del diagrama (celda y flecha) sin borrar el texto escrito, y el PDF imprime "Sin entrada" / "Sin salida" y una línea "Sin dependencia de la función anterior". La casilla de dependencia está deshabilitada en la fila 1.
 - El asistente IA de la página (`DIAGRAMA_V1`) también acepta las líneas `entradas`, `funciones`, `salidas` y un quinto campo de opciones en cada `fila`.
 
+## Funcionalidad añadida: textos de ayuda en las páginas
+
+- Cada página principal (inicio, Descripción, Necesidades, Ideas, Evaluación, Diagrama, Exploración, Formación de conceptos, Evaluación de conceptos y Prevenir) muestra un recuadro breve bajo el título con dos líneas: **¿Qué estás haciendo?** y **¿Qué debes hacer?**. El inicio tiene un solo texto de bienvenida. No se añadió a *Selección de elementos* (ya tiene su subtítulo) ni a *Resultados*.
+- Estilo compartido `.ayuda-pagina` en `css/base.css`; textos `help_*` en `i18n/es.js` y `i18n/en.js` (con paridad).
+
 ## Pendientes (decisión de diseño o de bajo impacto; no se tocaron)
 
 - **Asistente IA:** solo funciona desplegado en Vercel (`/api/assistant`). CORS ya no es abierto, pero no hay límite de uso (rate limit): quien conozca la URL puede llamarla con herramientas fuera del navegador.
